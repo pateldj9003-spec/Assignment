@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Assignment Cover Generator</title>
+
+<!-- Only html2canvas needed -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+<style>
+
+/* 🌈 BACKGROUND */
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    text-align: center;
+    color: white;
+}
+
+/* 🔳 GLASS CARD */
+.container {
+    margin: 30px auto;
+    padding: 25px;
+    width: 350px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 25px rgba(0,255,255,0.3);
+}
+
+/* INPUTS */
+input, select {
+    padding: 10px;
+    margin: 8px;
+    width: 90%;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+}
+
+/* ✨ BUTTON */
+button {
+    padding: 10px 20px;
+    margin: 10px;
+    border: none;
+    border-radius: 20px;
+    background: linear-gradient(45deg, #00f2fe, #4facfe);
+    color: black;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    box-shadow: 0 0 20px #00f2fe, 0 0 40px #4facfe;
+    transform: scale(1.05);
+}
+
+/* 📄 COVER DESIGN */
+#pdfContent {
+    width: 700px;
+    height: 900px;
+    background: white;
+    margin: 30px auto;
+    padding: 40px;
+    border: 3px double black;
+    position: relative;
+    text-align: left;
+    color: black;
+}
+
+.title {
+    text-align: center;
+    font-size: 40px;
+    font-weight: bold;
+    text-decoration: underline;
+    margin-top: 50px;
+}
+
+.details {
+    margin-top: 150px;
+    font-size: 22px;
+    line-height: 50px;
+}
+
+.date {
+    position: absolute;
+    bottom: 50px;
+    left: 40px;
+    font-size: 20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>⚡ Assignment Generator</h2>
+
+    <input type="text" id="name" placeholder="Enter Name"><br>
+    <input type="text" id="enroll" placeholder="Enrollment No"><br>
+
+    <select id="subject">
+        <option value="">Select Subject</option>
+        <option>Wind and Solar Energy (3160917)</option>
+        <option>EMMI (3160915)</option>
+        <option>Electrical Material (3160923)</option>
+        <option>IPS (3160920)</option>
+    </select><br>
+
+    <button onclick="updatePreview()">Preview</button>
+    <button onclick="downloadImage()">Download Image</button>
+</div>
+
+<!-- 📄 DESIGN AREA -->
+<div id="pdfContent">
+    <div class="title">Assignment file</div>
+
+    <div class="details">
+        Name :- <span id="pname">__________</span><br>
+        En.no. :- <span id="penroll">__________</span><br>
+        Sub. :- <span id="psubject">__________</span><br>
+        GEC Palanpur
+    </div>
+
+    <div class="date">
+        Date :- ______________
+    </div>
+</div>
+
+<script>
+function updatePreview() {
+    document.getElementById("pname").innerText =
+        document.getElementById("name").value || "__________";
+
+    document.getElementById("penroll").innerText =
+        document.getElementById("enroll").value || "__________";
+
+    document.getElementById("psubject").innerText =
+        document.getElementById("subject").value || "__________";
+}
+
+function downloadImage() {
+    updatePreview();
+
+    let element = document.getElementById("pdfContent");
+
+    html2canvas(element, { scale: 2 }).then(canvas => {
+
+        let link = document.createElement("a");
+        link.download = "Assignment_First_Page.png";
+        link.href = canvas.toDataURL("image/png");
+        link.click();
+
+    }).catch(err => {
+        alert("Image generation error");
+        console.log(err);
+    });
+}
+</script>
+
+</body>
+</html>
